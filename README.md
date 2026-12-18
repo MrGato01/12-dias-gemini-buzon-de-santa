@@ -2,8 +2,8 @@
 
 Sitio web navideño con estética festiva animada, formulario interactivo para enviar cartas a Santa Claus, muro público de cartas recientes y backend en Hono listo para desplegarse en **Google Cloud Run** con acceso público.
 
-- **URL en producción:** `[https://...run.app]`
-- **Servicio de datos:** Cloud Firestore (modo Native, colección `cartas`)
+- **URL en producción:** `https://buzon-de-santa-338217955341.us-central1.run.app`
+- **Servicio de datos:** Cloud Firestore (modo Native, colección `cartas` (`letters`)
 
 ## System Prompt
 
