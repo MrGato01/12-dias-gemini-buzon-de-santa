@@ -1,0 +1,40 @@
+{
+  "name": "buzon-de-santa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "astro dev --port 4321",
+    "dev:server": "tsx watch src/server/index.ts",
+    "build": "npm run build:web && npm run build:server",
+    "build:web": "astro build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node dist/server/server/index.js",
+    "typecheck": "astro check && tsc -p tsconfig.server.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.1",
+    "@google-cloud/firestore": "^7.11.0",
+    "@google/genai": "^3.10.0",
+    "@hono/node-server": "^1.14.1",
+    "@hono/zod-validator": "^0.4.3",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.4",
+    "hono": "^4.7.7",
+    "lucide-react": "^0.503.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.4",
+    "zod": "^3.24.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

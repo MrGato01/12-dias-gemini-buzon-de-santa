@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SantaSleigh from '../components/scene/SantaSleigh.astro';
+import ChristmasTree from '../components/scene/ChristmasTree.astro';
+import { MailboxExperience } from '../components/interactive/MailboxExperience';
+import { RecentLetters } from '../components/interactive/RecentLetters';
+---
+
+<Layout>
+  <!-- Hero Section with Flying Santa & Christmas Tree -->
+  <section class="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <SantaSleigh />
+
+    <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-8 lg:grid-cols-12">
+      <div class="relative z-10 text-center lg:col-span-7 lg:text-left">
+        <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-red-900/50 px-4 py-1.5 text-xs font-semibold tracking-wide text-amber-200 shadow-md">
+          ✨ Correo Directo al Polo Norte · Acceso Público
+        </span>
+
+        <h1 class="mt-4 font-display text-5xl leading-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] sm:text-6xl lg:text-7xl">
+          Deja tu carta en el <span class="text-amber-300">Buzón de Santa</span>
+        </h1>
+
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200/90 sm:text-lg lg:mx-0">
+          Cuéntale a Santa cómo te portaste este año, comparte tu deseo más especial y
+          envía tu carta con sello mágico del Polo Norte. ¡También puedes leer las
+          cartas recientes que han llegado al taller!
+        </p>
+
+        <div class="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+          <a
+            href="#escribir"
+            class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-red-700 px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(220,38,38,0.45)] transition hover:scale-[1.02] hover:from-red-500 hover:to-red-600"
+          >
+            ✉️ Escribir mi carta
+          </a>
+          <a
+            href="#cartas-recientes"
+            class="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-night-900/70 px-7 py-3.5 text-sm font-semibold text-amber-200 backdrop-blur-sm transition hover:bg-amber-400/15"
+          >
+            🎄 Ver cartas recientes
+          </a>
+        </div>
+      </div>
+
+      <div class="relative z-10 flex justify-center lg:col-span-5">
+        <ChristmasTree />
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Mailbox + Form Section -->
+  <section id="escribir" class="mx-auto max-w-7xl px-4 py-8 sm:px-8">
+    <MailboxExperience client:load />
+  </section>
+
+  <!-- Recent Letters Wall -->
+  <section id="cartas-recientes" class="mx-auto mt-14 max-w-7xl px-4 py-8 sm:px-8">
+    <RecentLetters client:visible />
+  </section>
+</Layout>

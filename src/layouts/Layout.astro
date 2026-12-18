@@ -1,0 +1,102 @@
+---
+import ChristmasLights from '../components/scene/ChristmasLights.astro';
+import { Snowfall } from '../components/scene/Snowfall';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Buzón de Santa Claus 🎅 | Envía tu carta al Polo Norte',
+  description = 'Escribe tu carta de Navidad para Santa Claus, deposítala en el buzón mágico del Polo Norte y descubre las cartas recientes de todo el mundo.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="relative antialiased selection:bg-amber-400 selection:text-night-950">
+    <Snowfall client:load />
+    <ChristmasLights />
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-4 pt-3 pb-2 sm:px-8">
+      <a href="/" class="flex items-center gap-2.5 text-white no-underline">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600/90 text-lg shadow-lg ring-1 ring-amber-300/40">
+          📮
+        </span>
+        <span class="font-display text-2xl tracking-wide text-amber-200 sm:text-3xl">
+          Buzón de Santa
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-4">
+        <a
+          href="#escribir"
+          class="hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-amber-200 sm:inline-block"
+        >
+          Escribir carta
+        </a>
+        <a
+          href="#cartas-recientes"
+          class="rounded-full px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-amber-200"
+        >
+          Cartas recientes
+        </a>
+        <button
+          id="toggle-motion-btn"
+          type="button"
+          class="cursor-pointer rounded-full border border-white/15 bg-night-900/70 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200"
+          aria-pressed="false"
+        >
+          ❄️ Pausar efectos
+        </button>
+      </nav>
+    </header>
+
+    <main class="relative z-20">
+      <slot />
+    </main>
+
+    <footer class="relative z-20 mt-20 border-t border-white/10 bg-night-950/70 py-8 text-center text-xs text-slate-400">
+      <div class="mx-auto max-w-5xl px-4">
+        <p class="font-display text-xl text-amber-200/90">
+          Oficina Postal del Polo Norte · Feliz Navidad 🎄
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const btn = document.getElementById('toggle-motion-btn');
+        if (!btn) return;
+        const saved = localStorage.getItem('santa:reducedMotion') === 'true';
+        const applyState = (paused) => {
+          document.documentElement.dataset.reducedMotion = paused ? 'true' : 'false';
+          btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          btn.textContent = paused ? '✨ Activar efectos' : '❄️ Pausar efectos';
+        };
+        applyState(saved);
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.reducedMotion !== 'true';
+          localStorage.setItem('santa:reducedMotion', String(next));
+          applyState(next);
+        });
+      })();
+    </script>
+  </body>
+</html>
